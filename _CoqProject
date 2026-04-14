@@ -1,2 +1,5 @@
 -R src ReverseMaths
-src
+src/ListAux.v
+src/Tree.v
+src/Decidable.v
+src/FinSet.v
