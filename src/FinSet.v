@@ -4,9 +4,6 @@ From Stdlib Require Import Logic.Decidable.
 
 From ReverseMaths Require Import Decidable.
 
-Notation "a ∈ P" := (Ensembles.In _ P a) (at level 80).
-Notation "a ∈ₗ l" := (List.In a l) (at level 80).
-
 Definition is_sub_fin_pred {A : Type} (P : Ensemble A) : Prop :=
   exists l : list A, forall a : A, a ∈ P -> a ∈ₗ l.
 
@@ -96,10 +93,10 @@ Lemma is_fin_Union : forall {A : Type} (L : list (Ensemble A)),
     is_fin_pred (UnionPred L).
 Proof.
   intros A L H. specialize (list_fin_union L H); intro H0.
-  destruct H0 as [llA Hl]. exists (flat_map (fun x => x) llA).
-  intros a. rewrite Hl.
-  specialize (in_flat_map (fun x => x) llA a); intro H0.
-  symmetry in H0. simpl in H0. apply H0.
+  destruct H0 as [llA Hl]. exists (concat llA).
+  intro a. rewrite Hl.
+  specialize (in_concat llA a); intro H0. symmetry in H0.
+  simpl in H0. apply H0.
 Qed.
 
 Lemma dec_in_list : forall {A : Type}, discrete A ->

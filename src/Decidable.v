@@ -3,16 +3,19 @@ From Stdlib Require Import Nat.
 From Stdlib Require Import List.
 From Stdlib Require Import Sets.Ensembles.
 
+Notation "a ∈ P" := (Ensembles.In _ P a) (at level 80).
+Notation "a ∈ₗ l" := (List.In a l) (at level 80).
+
 Definition Δ₁ {A : Type} (P : Ensemble A) : Prop :=
-  forall a : A, decidable (In A P a).
+  forall a : A, decidable (a ∈ P).
 
 Definition Σ₁ {A : Type} (P : Ensemble A) : Prop :=
   exists R : Ensemble (A * nat),
-    Δ₁ R /\ (forall a : A, In _ P a <-> exists n : nat, In _ R (a, n)).
+    Δ₁ R /\ (forall a : A, a ∈ P <-> exists n : nat, (a, n) ∈ R).
 
 Definition Π₁ {A : Type} (P : Ensemble A) : Prop :=
   exists R : Ensemble (A * nat),
-    Δ₁ R /\ (forall a : A, In _ P a <-> forall n : nat, In _ R (a, n)).
+    Δ₁ R /\ (forall a : A, a ∈ P <-> forall n : nat, (a, n) ∈ R).
 
 Definition discrete (A : Type) : Prop :=
   forall a b : A, decidable (a = b).
@@ -38,7 +41,7 @@ Proof.
 Qed.
 
 Theorem forall_l_forall_list : forall {A : Type} (P : Ensemble A) (l : list A),
-    forall_l (fun _ => P) l <-> (forall a : A, List.In a l -> P a).
+    forall_l (fun _ => P) l <-> (forall a : A, a ∈ₗ l -> a ∈ P).
 Proof.
   intros A P l; induction l.
   - split. intro. intros a fa. inversion fa.

@@ -61,3 +61,11 @@ Proof.
   - simpl. apply ll'.
   - simpl; apply pref_cons. apply IHl''.
 Qed.
+
+Fixpoint restr {A : Type} (α : nat -> A) (n : nat) : list A :=
+  match n with
+  | 0 => nil
+  | S m => (α m) :: restr α m
+  end.
+
+Notation "α ↾ n" := (restr α n) (at level 90).

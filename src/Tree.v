@@ -2,10 +2,9 @@ From Stdlib Require Import List.
 From Stdlib Require Import Sets.Ensembles.
 
 From ReverseMaths Require Import ListAux.
+From ReverseMaths Require Import Decidable.
 
 Definition PreTree (A : Type) : Type := Ensemble (list A).
-
-Notation "a ∈ P" := (In _ P a) (at level 80).
 
 Definition is_tree {A : Type} (T : PreTree A) : Prop :=
   forall l l' : list A, l ≼ l' -> l' ∈ T -> l ∈ T.
